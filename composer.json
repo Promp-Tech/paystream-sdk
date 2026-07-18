@@ -1,0 +1,41 @@
+{
+    "name": "paystream/sdk",
+    "description": "Official PHP client for the PayStream Pro partner integration API.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["paystream", "payments", "sdk", "checkout"],
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "suggest": {
+        "illuminate/support": "Required only if you use the optional Laravel ServiceProvider/Facade (src/Laravel/*) — not needed for the plain PHP client."
+    },
+    "autoload": {
+        "psr-4": {
+            "PayStream\\Sdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PayStream\\Sdk\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "PayStream\\Sdk\\Laravel\\PayStreamServiceProvider"
+            ],
+            "aliases": {
+                "PayStream": "PayStream\\Sdk\\Laravel\\Facades\\PayStream"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable"
+}
