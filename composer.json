@@ -1,9 +1,9 @@
 {
     "name": "paystream/sdk",
-    "description": "Official PHP client for the PayStream Pro partner integration API.",
+    "description": "Official PHP client for the PayStream Pro partner integration and dashboard/mobile APIs.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["paystream", "payments", "sdk", "checkout"],
+    "keywords": ["paystream", "payments", "sdk", "checkout", "reports"],
     "require": {
         "php": "^8.2",
         "guzzlehttp/guzzle": "^7.8"
@@ -30,7 +30,8 @@
                 "PayStream\\Sdk\\Laravel\\PayStreamServiceProvider"
             ],
             "aliases": {
-                "PayStream": "PayStream\\Sdk\\Laravel\\Facades\\PayStream"
+                "PayStream": "PayStream\\Sdk\\Laravel\\Facades\\PayStream",
+                "PayStreamDashboard": "PayStream\\Sdk\\Laravel\\Facades\\PayStreamDashboard"
             }
         }
     },

@@ -4,23 +4,22 @@ namespace PayStream\Sdk;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
-use GuzzleHttp\Exception\GuzzleException;
 use PayStream\Sdk\DTO\CheckoutResult;
 use PayStream\Sdk\DTO\Invoice;
-use PayStream\Sdk\Exceptions\ApiException;
-use PayStream\Sdk\Exceptions\AuthenticationException;
-use PayStream\Sdk\Exceptions\PayStreamException;
-use PayStream\Sdk\Exceptions\ValidationException;
+use PayStream\Sdk\Support\SendsHttpRequests;
 
 /**
  * Client for PayStream Pro's partner integration API
  * (`/api/v1/integrations/*`, Bearer api_token auth). See the package README
  * for the full checkout flow, including how to handle the customer's
  * redirect back to your success/fail URLs.
+ *
+ * For the separate user-login (Sanctum) dashboard/mobile API — company
+ * profile, invoice/payment-session listing, reports — see PayStreamDashboardClient.
  */
 final class PayStreamClient
 {
-    private readonly ClientInterface $http;
+    use SendsHttpRequests;
 
     /**
      * @param string $apiToken Your company's api_token (Companies > Edit in the PayStream dashboard).
@@ -67,31 +66,5 @@ final class PayStreamClient
         $response = $this->request('GET', "invoices/{$invoiceId}");
 
         return Invoice::fromArray($response);
-    }
-
-    /**
-     * @param array<string, mixed>|null $json
-     * @return array<string, mixed>
-     */
-    private function request(string $method, string $path, ?array $json = null): array
-    {
-        try {
-            $response = $this->http->request($method, $path, $json !== null ? ['json' => array_filter(
-                $json,
-                static fn ($value) => $value !== null,
-            )] : []);
-        } catch (GuzzleException $e) {
-            throw new PayStreamException("Could not reach PayStream: {$e->getMessage()}", previous: $e);
-        }
-
-        $status = $response->getStatusCode();
-        $body = json_decode((string) $response->getBody(), true) ?? [];
-
-        return match (true) {
-            $status >= 200 && $status < 300 => $body,
-            $status === 401 => throw new AuthenticationException($body['message'] ?? 'Invalid or missing api_token.'),
-            $status === 422 => throw new ValidationException($body['message'] ?? 'Validation failed.', $body['errors'] ?? []),
-            default => throw new ApiException($body['message'] ?? "PayStream returned HTTP {$status}.", $status, $body),
-        };
     }
 }
