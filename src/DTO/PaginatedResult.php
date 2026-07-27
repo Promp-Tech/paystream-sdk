@@ -1,6 +1,6 @@
 <?php
 
-namespace PayStream\Sdk\DTO;
+namespace WeMiscPay\Sdk\DTO;
 
 /**
  * Wraps a page of results from a paginated dashboard-API list endpoint.

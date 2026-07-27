@@ -1,10 +1,10 @@
 <?php
 
-namespace PayStream\Sdk\Exceptions;
+namespace WeMiscPay\Sdk\Exceptions;
 
 /**
  * The api_token was missing or rejected (HTTP 401).
  */
-class AuthenticationException extends PayStreamException
+class AuthenticationException extends WeMiscPayException
 {
 }

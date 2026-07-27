@@ -1,26 +1,26 @@
 <?php
 
-namespace PayStream\Sdk\Tests;
+namespace WeMiscPay\Sdk\Tests;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
-use PayStream\Sdk\DTO\CompanyProfile;
-use PayStream\Sdk\DTO\DashboardInvoice;
-use PayStream\Sdk\DTO\PaginatedResult;
-use PayStream\Sdk\DTO\PaymentSession;
-use PayStream\Sdk\Exceptions\PayStreamException;
-use PayStream\Sdk\PayStreamDashboardClient;
+use WeMiscPay\Sdk\DTO\CompanyProfile;
+use WeMiscPay\Sdk\DTO\DashboardInvoice;
+use WeMiscPay\Sdk\DTO\PaginatedResult;
+use WeMiscPay\Sdk\DTO\PaymentSession;
+use WeMiscPay\Sdk\Exceptions\WeMiscPayException;
+use WeMiscPay\Sdk\WeMiscPayDashboardClient;
 use PHPUnit\Framework\TestCase;
 
-class PayStreamDashboardClientTest extends TestCase
+class WeMiscPayDashboardClientTest extends TestCase
 {
-    private function clientWith(MockHandler $mock): PayStreamDashboardClient
+    private function clientWith(MockHandler $mock): WeMiscPayDashboardClient
     {
         $guzzle = new Client(['handler' => HandlerStack::create($mock), 'http_errors' => false]);
 
-        return new PayStreamDashboardClient('https://paystream.test/api', $guzzle);
+        return new WeMiscPayDashboardClient('https://wemisc-pay.test/api', $guzzle);
     }
 
     public function test_login_stores_and_returns_the_token(): void
@@ -40,7 +40,7 @@ class PayStreamDashboardClientTest extends TestCase
     {
         $client = $this->clientWith(new MockHandler([]));
 
-        $this->expectException(PayStreamException::class);
+        $this->expectException(WeMiscPayException::class);
         $this->expectExceptionMessage('Not authenticated');
 
         $client->companyProfile();

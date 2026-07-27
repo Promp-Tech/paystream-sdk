@@ -1,9 +1,9 @@
 <?php
 
-namespace PayStream\Sdk\DTO;
+namespace WeMiscPay\Sdk\DTO;
 
 /**
- * Response of PayStreamDashboardClient::companyProfile() —
+ * Response of WeMiscPayDashboardClient::companyProfile() —
  * GET /api/company/profile.
  */
 final class CompanyProfile

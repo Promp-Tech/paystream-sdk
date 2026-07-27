@@ -1,9 +1,9 @@
 <?php
 
-namespace PayStream\Sdk\DTO;
+namespace WeMiscPay\Sdk\DTO;
 
 /**
- * Response of PayStreamClient::getInvoice() — the current state of an
+ * Response of WeMiscPayClient::getInvoice() — the current state of an
  * invoice this company created.
  */
 final class Invoice

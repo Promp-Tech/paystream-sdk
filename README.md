@@ -1,26 +1,26 @@
-# PayStream SDK
+# WeMiscPay SDK
 
-Official PHP client for PayStream Pro. Covers both of its APIs with typed results and exceptions instead of hand-rolled HTTP calls:
+Official PHP client for WeMisc Pay. Covers both of its APIs with typed results and exceptions instead of hand-rolled HTTP calls:
 
-- **`PayStreamClient`** — the partner integration API (`api_token`, server-to-server): create a checkout, confirm an invoice's status. This is what most integrations need.
-- **`PayStreamDashboardClient`** — the dashboard/mobile API (per-user login): company profile, invoice/payment-session listing, reports. Use this to build a mobile app or an external dashboard on top of the same data a user sees when they log into PayStream Pro.
+- **`WeMiscPayClient`** — the partner integration API (`api_token`, server-to-server): create a checkout, confirm an invoice's status. This is what most integrations need.
+- **`WeMiscPayDashboardClient`** — the dashboard/mobile API (per-user login): company profile, invoice/payment-session listing, reports. Use this to build a mobile app or an external dashboard on top of the same data a user sees when they log into WeMisc Pay.
 
 ## Install
 
 ```bash
-composer require paystream/sdk
+composer require wemisc/pay-sdk
 ```
 
-## Partner integration — `PayStreamClient`
+## Partner integration — `WeMiscPayClient`
 
 ```php
-use PayStream\Sdk\PayStreamClient;
-use PayStream\Sdk\Exceptions\ValidationException;
-use PayStream\Sdk\Exceptions\ApiException;
+use WeMiscPay\Sdk\WeMiscPayClient;
+use WeMiscPay\Sdk\Exceptions\ValidationException;
+use WeMiscPay\Sdk\Exceptions\ApiException;
 
-$client = new PayStreamClient(
-    apiToken: 'wm_...',                                         // Companies > Edit in the PayStream dashboard
-    baseUrl: 'https://your-paystream-instance.test/api/v1/integrations',
+$client = new WeMiscPayClient(
+    apiToken: 'wm_...',                                         // Companies > Edit in the WeMiscPay dashboard
+    baseUrl: 'https://your-wemisc-pay-instance.test/api/v1/integrations',
 );
 
 try {
@@ -31,12 +31,12 @@ try {
         reference: 'order-123',                                 // your own id, echoed back later
     );
 
-    // Send the customer here — PayStream hosts the actual card entry page.
+    // Send the customer here — WeMiscPay hosts the actual card entry page.
     header("Location: {$checkout->checkoutUrl}");
 } catch (ValidationException $e) {
     // $e->errors() is a field => [messages] map, same shape as Laravel validation errors.
 } catch (ApiException $e) {
-    // e.g. 503 — no payment gateway configured on the PayStream side yet.
+    // e.g. 503 — no payment gateway configured on the WeMiscPay side yet.
     // $e->statusCode(), $e->body()
 }
 ```
@@ -44,21 +44,21 @@ try {
 ### Laravel
 
 ```
-PAYSTREAM_API_TOKEN=wm_...
-PAYSTREAM_BASE_URL=https://your-paystream-instance.test/api/v1/integrations
+WEMISC_PAY_API_TOKEN=wm_...
+WEMISC_PAY_BASE_URL=https://your-wemisc-pay-instance.test/api/v1/integrations
 ```
 
 ```php
-use PayStream\Sdk\Laravel\Facades\PayStream;
+use WeMiscPay\Sdk\Laravel\Facades\WeMiscPay;
 
-$checkout = PayStream::checkout(250.00, route('orders.paid', $order), route('orders.failed', $order), (string) $order->id);
+$checkout = WeMiscPay::checkout(250.00, route('orders.paid', $order), route('orders.failed', $order), (string) $order->id);
 
 return redirect($checkout->checkoutUrl);
 ```
 
 ### Handling the redirect back
 
-Once the customer finishes on `checkout_url`, PayStream redirects their browser back to your `success_url` or `fail_url` with `?invoice_id=...` appended (`&status=...` too, on the success and explicit-cancel paths — a generic failure only appends `invoice_id`).
+Once the customer finishes on `checkout_url`, WeMiscPay redirects their browser back to your `success_url` or `fail_url` with `?invoice_id=...` appended (`&status=...` too, on the success and explicit-cancel paths — a generic failure only appends `invoice_id`).
 
 **Don't trust those query params as proof of payment** — they're for UX (which page to show), not confirmation. Always re-check the real state server-side:
 
@@ -70,14 +70,14 @@ if ($invoice->isPaid()) {
 }
 ```
 
-## Dashboard / mobile — `PayStreamDashboardClient`
+## Dashboard / mobile — `WeMiscPayDashboardClient`
 
-A separate API, authenticated by logging in as a PayStream user (Sanctum token), not the company `api_token` above. A main-account user sees every company through it; everyone else sees only their own — exactly like the web dashboard.
+A separate API, authenticated by logging in as a WeMiscPay user (Sanctum token), not the company `api_token` above. A main-account user sees every company through it; everyone else sees only their own — exactly like the web dashboard.
 
 ```php
-use PayStream\Sdk\PayStreamDashboardClient;
+use WeMiscPay\Sdk\WeMiscPayDashboardClient;
 
-$dashboard = new PayStreamDashboardClient('https://your-paystream-instance.test/api');
+$dashboard = new WeMiscPayDashboardClient('https://your-wemisc-pay-instance.test/api');
 
 $dashboard->login('you@company.test', 'your-password'); // stores the token on $dashboard for you
 
@@ -104,20 +104,20 @@ $dashboard->logout();
 Already have a token from a previous `login()` (e.g. you persisted it in the current user's session)? Skip logging in again:
 
 ```php
-$dashboard = (new PayStreamDashboardClient($baseUrl))->withToken($storedToken);
+$dashboard = (new WeMiscPayDashboardClient($baseUrl))->withToken($storedToken);
 ```
 
 ### Laravel
 
 ```
-PAYSTREAM_DASHBOARD_BASE_URL=https://your-paystream-instance.test/api
+WEMISC_PAY_DASHBOARD_BASE_URL=https://your-wemisc-pay-instance.test/api
 ```
 
 ```php
-use PayStream\Sdk\Laravel\Facades\PayStreamDashboard;
+use WeMiscPay\Sdk\Laravel\Facades\WeMiscPayDashboard;
 
-PayStreamDashboard::login($request->email, $request->password);
-$profile = PayStreamDashboard::companyProfile();
+WeMiscPayDashboard::login($request->email, $request->password);
+$profile = WeMiscPayDashboard::companyProfile();
 ```
 
 Note this facade resolves a **request-scoped** instance (`Application::scoped()`, not a plain singleton) — safe under Octane/queue workers, where a plain singleton could otherwise leak one user's logged-in token into another request.
@@ -128,14 +128,14 @@ Note this facade resolves a **request-scoped** instance (`Application::scoped()`
 
 ## API surface
 
-**`PayStreamClient`** (partner integration, `api_token`):
+**`WeMiscPayClient`** (partner integration, `api_token`):
 
 | Method | Maps to | Returns |
 |---|---|---|
 | `checkout(amount, successUrl, failUrl, reference?)` | `POST /checkout` | `DTO\CheckoutResult` |
 | `getInvoice(invoiceId)` | `GET /invoices/{id}` | `DTO\Invoice` |
 
-**`PayStreamDashboardClient`** (dashboard/mobile, user login):
+**`WeMiscPayDashboardClient`** (dashboard/mobile, user login):
 
 | Method | Maps to | Returns |
 |---|---|---|
@@ -153,13 +153,13 @@ Note this facade resolves a **request-scoped** instance (`Application::scoped()`
 
 ## Exceptions
 
-Both clients throw the same set, all extending `PayStream\Sdk\Exceptions\PayStreamException`:
+Both clients throw the same set, all extending `WeMiscPay\Sdk\Exceptions\WeMiscPayException`:
 
 - `AuthenticationException` — invalid/missing credentials (401).
 - `ValidationException` — bad input (422); `->errors()` gives the field-level messages.
 - `ApiException` — anything else non-2xx (404, 503, ...); `->statusCode()` / `->body()`.
 
-`PayStreamDashboardClient` also throws a plain `PayStreamException` if you call an authenticated method before `login()`/`withToken()`.
+`WeMiscPayDashboardClient` also throws a plain `WeMiscPayException` if you call an authenticated method before `login()`/`withToken()`.
 
 ## Testing this package
 

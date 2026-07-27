@@ -1,29 +1,29 @@
 <?php
 
-namespace PayStream\Sdk;
+namespace WeMiscPay\Sdk;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
-use PayStream\Sdk\DTO\CheckoutResult;
-use PayStream\Sdk\DTO\Invoice;
-use PayStream\Sdk\Support\SendsHttpRequests;
+use WeMiscPay\Sdk\DTO\CheckoutResult;
+use WeMiscPay\Sdk\DTO\Invoice;
+use WeMiscPay\Sdk\Support\SendsHttpRequests;
 
 /**
- * Client for PayStream Pro's partner integration API
+ * Client for WeMisc Pay's partner integration API
  * (`/api/v1/integrations/*`, Bearer api_token auth). See the package README
  * for the full checkout flow, including how to handle the customer's
  * redirect back to your success/fail URLs.
  *
  * For the separate user-login (Sanctum) dashboard/mobile API — company
- * profile, invoice/payment-session listing, reports — see PayStreamDashboardClient.
+ * profile, invoice/payment-session listing, reports — see WeMiscPayDashboardClient.
  */
-final class PayStreamClient
+final class WeMiscPayClient
 {
     use SendsHttpRequests;
 
     /**
-     * @param string $apiToken Your company's api_token (Companies > Edit in the PayStream dashboard).
-     * @param string $baseUrl  Your PayStream instance's integrations API base,
+     * @param string $apiToken Your company's api_token (Companies > Edit in the WeMiscPay dashboard).
+     * @param string $baseUrl  Your WeMiscPay instance's integrations API base,
      *                         e.g. "https://pay.example.com/api/v1/integrations" — no trailing slash needed.
      */
     public function __construct(string $apiToken, string $baseUrl, ?ClientInterface $httpClient = null)
@@ -41,7 +41,7 @@ final class PayStreamClient
 
     /**
      * Create an invoice and get back a hosted checkout link to redirect the
-     * customer's browser to. Once they finish, PayStream redirects them back
+     * customer's browser to. Once they finish, WeMiscPay redirects them back
      * to $successUrl or $failUrl with `?invoice_id=...` (and `status=...` on
      * the success/cancel paths) appended — treat those query params as a
      * hint only and confirm the real outcome with getInvoice().

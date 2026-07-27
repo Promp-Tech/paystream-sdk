@@ -1,9 +1,9 @@
 <?php
 
-namespace PayStream\Sdk\DTO;
+namespace WeMiscPay\Sdk\DTO;
 
 /**
- * Response of PayStreamClient::checkout() — a freshly created invoice plus
+ * Response of WeMiscPayClient::checkout() — a freshly created invoice plus
  * the hosted checkout_url to redirect the customer's browser to.
  */
 final class CheckoutResult

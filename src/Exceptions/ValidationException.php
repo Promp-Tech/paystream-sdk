@@ -1,11 +1,11 @@
 <?php
 
-namespace PayStream\Sdk\Exceptions;
+namespace WeMiscPay\Sdk\Exceptions;
 
 /**
- * The request body failed PayStream's validation (HTTP 422).
+ * The request body failed WeMiscPay's validation (HTTP 422).
  */
-class ValidationException extends PayStreamException
+class ValidationException extends WeMiscPayException
 {
     /**
      * @param array<string, array<int, string>> $errors Laravel-shaped field => [messages] map.

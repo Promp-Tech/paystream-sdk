@@ -1,6 +1,6 @@
 <?php
 
-namespace PayStream\Sdk\DTO;
+namespace WeMiscPay\Sdk\DTO;
 
 /**
  * One payment method's running ledger for the company — a row of

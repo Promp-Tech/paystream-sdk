@@ -1,16 +1,16 @@
 <?php
 
-namespace PayStream\Sdk\Support;
+namespace WeMiscPay\Sdk\Support;
 
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
-use PayStream\Sdk\Exceptions\ApiException;
-use PayStream\Sdk\Exceptions\AuthenticationException;
-use PayStream\Sdk\Exceptions\PayStreamException;
-use PayStream\Sdk\Exceptions\ValidationException;
+use WeMiscPay\Sdk\Exceptions\ApiException;
+use WeMiscPay\Sdk\Exceptions\AuthenticationException;
+use WeMiscPay\Sdk\Exceptions\WeMiscPayException;
+use WeMiscPay\Sdk\Exceptions\ValidationException;
 
 /**
- * Shared by every PayStream client class: sends a request through the
+ * Shared by every WeMiscPay client class: sends a request through the
  * Guzzle client each one builds for itself, and translates non-2xx
  * responses into typed exceptions instead of leaking Guzzle internals.
  */
@@ -35,7 +35,7 @@ trait SendsHttpRequests
 
             $response = $this->http->request($method, $path, $options);
         } catch (GuzzleException $e) {
-            throw new PayStreamException("Could not reach PayStream: {$e->getMessage()}", previous: $e);
+            throw new WeMiscPayException("Could not reach WeMiscPay: {$e->getMessage()}", previous: $e);
         }
 
         $status = $response->getStatusCode();
@@ -45,7 +45,7 @@ trait SendsHttpRequests
             $status >= 200 && $status < 300 => $body,
             $status === 401 => throw new AuthenticationException($body['message'] ?? 'Invalid or missing credentials.'),
             $status === 422 => throw new ValidationException($body['message'] ?? 'Validation failed.', $body['errors'] ?? []),
-            default => throw new ApiException($body['message'] ?? "PayStream returned HTTP {$status}.", $status, $body),
+            default => throw new ApiException($body['message'] ?? "WeMiscPay returned HTTP {$status}.", $status, $body),
         };
     }
 }

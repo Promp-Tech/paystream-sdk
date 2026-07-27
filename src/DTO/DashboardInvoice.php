@@ -1,12 +1,12 @@
 <?php
 
-namespace PayStream\Sdk\DTO;
+namespace WeMiscPay\Sdk\DTO;
 
 /**
  * An invoice as returned by the dashboard/mobile API
  * (GET /api/invoices, GET /api/invoices/{id}) — a different shape than
  * DTO\Invoice (which mirrors the partner integration API's own invoice
- * response). Use this one with PayStreamDashboardClient.
+ * response). Use this one with WeMiscPayDashboardClient.
  */
 final class DashboardInvoice
 {

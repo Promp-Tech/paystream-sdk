@@ -1,6 +1,6 @@
 <?php
 
-namespace PayStream\Sdk\DTO;
+namespace WeMiscPay\Sdk\DTO;
 
 /**
  * A row from GET /api/payment-sessions.

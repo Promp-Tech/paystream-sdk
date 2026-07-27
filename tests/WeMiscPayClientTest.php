@@ -1,29 +1,29 @@
 <?php
 
-namespace PayStream\Sdk\Tests;
+namespace WeMiscPay\Sdk\Tests;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
-use PayStream\Sdk\DTO\CheckoutResult;
-use PayStream\Sdk\DTO\Invoice;
-use PayStream\Sdk\Exceptions\ApiException;
-use PayStream\Sdk\Exceptions\AuthenticationException;
-use PayStream\Sdk\Exceptions\ValidationException;
-use PayStream\Sdk\PayStreamClient;
+use WeMiscPay\Sdk\DTO\CheckoutResult;
+use WeMiscPay\Sdk\DTO\Invoice;
+use WeMiscPay\Sdk\Exceptions\ApiException;
+use WeMiscPay\Sdk\Exceptions\AuthenticationException;
+use WeMiscPay\Sdk\Exceptions\ValidationException;
+use WeMiscPay\Sdk\WeMiscPayClient;
 use PHPUnit\Framework\TestCase;
 
-class PayStreamClientTest extends TestCase
+class WeMiscPayClientTest extends TestCase
 {
-    private function clientWith(MockHandler $mock): PayStreamClient
+    private function clientWith(MockHandler $mock): WeMiscPayClient
     {
-        // http_errors=false mirrors PayStreamClient's own default Guzzle
-        // config — PayStreamClient::request() inspects the status code
+        // http_errors=false mirrors WeMiscPayClient's own default Guzzle
+        // config — WeMiscPayClient::request() inspects the status code
         // itself rather than relying on Guzzle throwing on 4xx/5xx.
         $guzzle = new Client(['handler' => HandlerStack::create($mock), 'http_errors' => false]);
 
-        return new PayStreamClient('test-token', 'https://paystream.test/api/v1/integrations', $guzzle);
+        return new WeMiscPayClient('test-token', 'https://wemisc-pay.test/api/v1/integrations', $guzzle);
     }
 
     public function test_checkout_returns_a_checkout_result_on_success(): void
@@ -35,7 +35,7 @@ class PayStreamClientTest extends TestCase
                 'reference' => 'order-1',
                 'amount' => 250.0,
                 'status' => 'Pending',
-                'checkout_url' => 'https://paystream.test/pay/some-uuid',
+                'checkout_url' => 'https://wemisc-pay.test/pay/some-uuid',
                 'expires_at' => '2026-07-18T12:00:00Z',
             ])),
         ]);
@@ -45,7 +45,7 @@ class PayStreamClientTest extends TestCase
         $this->assertInstanceOf(CheckoutResult::class, $result);
         $this->assertSame(42, $result->invoiceId);
         $this->assertSame('AIE-8001', $result->invoiceSerial);
-        $this->assertSame('https://paystream.test/pay/some-uuid', $result->checkoutUrl);
+        $this->assertSame('https://wemisc-pay.test/pay/some-uuid', $result->checkoutUrl);
     }
 
     public function test_checkout_throws_validation_exception_on_422(): void

@@ -1,9 +1,9 @@
 {
-    "name": "paystream/sdk",
-    "description": "Official PHP client for the PayStream Pro partner integration and dashboard/mobile APIs.",
+    "name": "wemisc/pay-sdk",
+    "description": "Official PHP client for the WeMisc Pay partner integration and dashboard/mobile APIs.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["paystream", "payments", "sdk", "checkout", "reports"],
+    "keywords": ["wemisc-pay", "payments", "sdk", "checkout", "reports"],
     "require": {
         "php": "^8.2",
         "guzzlehttp/guzzle": "^7.8"
@@ -16,22 +16,22 @@
     },
     "autoload": {
         "psr-4": {
-            "PayStream\\Sdk\\": "src/"
+            "WeMiscPay\\Sdk\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "PayStream\\Sdk\\Tests\\": "tests/"
+            "WeMiscPay\\Sdk\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "PayStream\\Sdk\\Laravel\\PayStreamServiceProvider"
+                "WeMiscPay\\Sdk\\Laravel\\WeMiscPayServiceProvider"
             ],
             "aliases": {
-                "PayStream": "PayStream\\Sdk\\Laravel\\Facades\\PayStream",
-                "PayStreamDashboard": "PayStream\\Sdk\\Laravel\\Facades\\PayStreamDashboard"
+                "WeMiscPay": "WeMiscPay\\Sdk\\Laravel\\Facades\\WeMiscPay",
+                "WeMiscPayDashboard": "WeMiscPay\\Sdk\\Laravel\\Facades\\WeMiscPayDashboard"
             }
         }
     },

@@ -1,13 +1,13 @@
 <?php
 
-namespace PayStream\Sdk\Exceptions;
+namespace WeMiscPay\Sdk\Exceptions;
 
 /**
  * Any other non-2xx response — e.g. a 503 when no payment gateway is
- * configured on the PayStream side yet, or a 404 for an invoice that
+ * configured on the WeMiscPay side yet, or a 404 for an invoice that
  * doesn't belong to this company's api_token.
  */
-class ApiException extends PayStreamException
+class ApiException extends WeMiscPayException
 {
     public function __construct(string $message, private readonly int $statusCode, private readonly ?array $body = null)
     {

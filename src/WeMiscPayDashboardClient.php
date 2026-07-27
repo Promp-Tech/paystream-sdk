@@ -1,36 +1,36 @@
 <?php
 
-namespace PayStream\Sdk;
+namespace WeMiscPay\Sdk;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
-use PayStream\Sdk\DTO\CompanyProfile;
-use PayStream\Sdk\DTO\DashboardInvoice;
-use PayStream\Sdk\DTO\PaginatedResult;
-use PayStream\Sdk\DTO\PaymentSession;
-use PayStream\Sdk\Exceptions\PayStreamException;
-use PayStream\Sdk\Support\SendsHttpRequests;
+use WeMiscPay\Sdk\DTO\CompanyProfile;
+use WeMiscPay\Sdk\DTO\DashboardInvoice;
+use WeMiscPay\Sdk\DTO\PaginatedResult;
+use WeMiscPay\Sdk\DTO\PaymentSession;
+use WeMiscPay\Sdk\Exceptions\WeMiscPayException;
+use WeMiscPay\Sdk\Support\SendsHttpRequests;
 
 /**
- * Client for PayStream Pro's dashboard/mobile API (`/api/*`, Sanctum
- * per-user login) — a *different* API and auth model than PayStreamClient
+ * Client for WeMisc Pay's dashboard/mobile API (`/api/*`, Sanctum
+ * per-user login) — a *different* API and auth model than WeMiscPayClient
  * (which is the server-to-server partner integration API, authenticated
  * with a company's static api_token). Use this one to build a mobile app or
  * external dashboard on top of the same data a user sees when they log
- * into PayStream Pro: their company profile, invoices, payment sessions,
+ * into WeMisc Pay: their company profile, invoices, payment sessions,
  * and reports. A main-account user sees every company; everyone else sees
  * only their own, exactly like the web dashboard.
  */
-final class PayStreamDashboardClient
+final class WeMiscPayDashboardClient
 {
     use SendsHttpRequests;
 
     private ?string $token = null;
 
     /**
-     * @param string $baseUrl Your PayStream instance's API root,
+     * @param string $baseUrl Your WeMiscPay instance's API root,
      *                        e.g. "https://pay.example.com/api" — no trailing slash needed.
-     *                        Note this is different from PayStreamClient's base URL, which
+     *                        Note this is different from WeMiscPayClient's base URL, which
      *                        points at the partner-integration path, not the API root.
      */
     public function __construct(string $baseUrl, ?ClientInterface $httpClient = null)
@@ -150,7 +150,7 @@ final class PayStreamDashboardClient
     private function authHeaders(): array
     {
         if (! $this->token) {
-            throw new PayStreamException('Not authenticated — call login() or withToken() first.');
+            throw new WeMiscPayException('Not authenticated — call login() or withToken() first.');
         }
 
         return ['Authorization' => 'Bearer ' . $this->token];
