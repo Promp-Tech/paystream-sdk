@@ -1,6 +1,8 @@
-# WeMiscPay SDK
+# wemisc/pay-sdk
 
-Official PHP client for WeMisc Pay. Covers both of its APIs with typed results and exceptions instead of hand-rolled HTTP calls:
+The official WeMisc Pay PHP SDK. The Composer package name is
+`wemisc/pay-sdk`. It covers both WeMisc Pay APIs with typed results and
+exceptions instead of hand-rolled HTTP calls:
 
 - **`WeMiscPayClient`** — the partner integration API (`api_token`, server-to-server): create a checkout, confirm an invoice's status. This is what most integrations need.
 - **`WeMiscPayDashboardClient`** — the dashboard/mobile API (per-user login): company profile, invoice/payment-session listing, reports. Use this to build a mobile app or an external dashboard on top of the same data a user sees when they log into WeMisc Pay.
